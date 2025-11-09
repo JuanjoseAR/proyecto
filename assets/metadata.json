@@ -1,0 +1,196 @@
+{
+  "scenes": [
+    {
+      "id": "145b286c8e5a",
+      "created_at": "2025-11-09T21:22:28.802908",
+      "product_id": "436c4cf7-361c-4913-9cfa-5df5c27350c7",
+      "product_name": "S2A_MSIL2A_20241027T153631_N0511_R068_T18PWT_20241027T205349.SAFE",
+      "acquisition_date": "2024-10-27T15:36:31.024000Z",
+      "cloud_cover": 14.281224,
+      "bbox": [
+        -74.79608648939993,
+        10.980613510600072,
+        -74.78171351060007,
+        10.994986489399928
+      ],
+      "ndvi_tif": "assets/ndvi/ndvi_145b286c8e5a.tif",
+      "ndvi_png": "assets/thumbs/ndvi_145b286c8e5a.png",
+      "statistics": {
+        "mean": 0.11406286060810089,
+        "std": 0.10098578780889511,
+        "min": -0.11866696923971176,
+        "max": 0.5970503091812134,
+        "histogram": {
+          "muy_bajo": 20884,
+          "bajo": 3965,
+          "moderado": 431,
+          "bueno": 0,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La salud general del cultivo en la regi\u00f3n analizada es preocupante, con un NDVI promedio significativamente bajo que indica una cobertura vegetal escasa o estr\u00e9s severo en la mayor\u00eda de las \u00e1reas. La presencia de valores muy bajos de NDVI sugiere suelos desnudos o vegetaci\u00f3n muerta en gran parte del \u00e1rea de inter\u00e9s.",
+        "health_status": "preocupante",
+        "recommendations": [
+          "Realizar una inspecci\u00f3n visual detallada de las \u00e1reas con NDVI muy bajo para identificar suelos desnudos o vegetaci\u00f3n muerta y determinar las causas subyacentes.",
+          "Implementar medidas de manejo de agua, como sistemas de riego eficientes o t\u00e9cnicas de conservaci\u00f3n de agua, especialmente en \u00e1reas con estr\u00e9s h\u00eddrico indicado por NDVI bajo.",
+          "Evaluar la necesidad de intervenciones agron\u00f3micas, como fertilizaci\u00f3n o control de plagas, para \u00e1reas con vegetaci\u00f3n escasa o estresada."
+        ],
+        "confidence": "media",
+        "rationale": "La confianza en el an\u00e1lisis es media debido a una cobertura nubosa moderada del 14.281224%, lo que podr\u00eda afectar ligeramente la precisi\u00f3n de los valores de NDVI. Adem\u00e1s, la desviaci\u00f3n est\u00e1ndar relativamente alta (0.101) indica una heterogeneidad significativa en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s. La distribuci\u00f3n del histograma confirma que la mayor\u00eda de la vegetaci\u00f3n est\u00e1 en condiciones muy bajas a bajas.",
+        "alerts": [
+          "Extensa \u00e1rea con suelo desnudo o vegetaci\u00f3n muerta.",
+          "Significativa heterogeneidad en la salud de la vegetaci\u00f3n, indicando posibles problemas localizados."
+        ],
+        "next_actions": [
+          "Priorizar la evaluaci\u00f3n de \u00e1reas con NDVI muy bajo para acciones correctivas inmediatas.",
+          "Monitorear la evoluci\u00f3n de la salud del cultivo con im\u00e1genes satelitales subsiguientes para evaluar la efectividad de las medidas implementadas."
+        ]
+      }
+    },
+    {
+      "id": "e776d379a69a",
+      "created_at": "2025-11-09T22:07:29.537656",
+      "product_id": "096de1f1-41d9-44dd-8384-dc4e97d287ab",
+      "product_name": "S2B_MSIL2A_20241029T152649_N0511_R025_T18PWS_20241029T192504.SAFE",
+      "acquisition_date": "2024-10-29T15:26:49.024000Z",
+      "cloud_cover": 49.768713,
+      "bbox": [
+        -74.15869248939993,
+        10.807062510600073,
+        -74.14431951060007,
+        10.821435489399928
+      ],
+      "ndvi_tif": "assets/ndvi/ndvi_e776d379a69a.tif",
+      "ndvi_png": "assets/thumbs/ndvi_e776d379a69a.png",
+      "statistics": {
+        "mean": 0.5107119679450989,
+        "std": 0.16387628018856049,
+        "min": -1.0,
+        "max": 0.6771255135536194,
+        "histogram": {
+          "muy_bajo": 975,
+          "bajo": 3194,
+          "moderado": 15012,
+          "bueno": 6259,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La salud general del cultivo en el \u00e1rea de inter\u00e9s muestra una condici\u00f3n moderada con signos de heterogeneidad significativa y una cobertura nubosa alta que afecta la confianza de los datos. La presencia de valores muy bajos de NDVI sugiere \u00e1reas de no vegetaci\u00f3n o vegetaci\u00f3n muerta, mientras que la amplia desviaci\u00f3n est\u00e1ndar indica variabilidad en la salud de la vegetaci\u00f3n, posiblemente debido a diferentes etapas de crecimiento o problemas localizados.",
+        "health_status": "moderado",
+        "recommendations": [
+          "Realizar inspecciones visuales en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s, como plagas o deficiencias nutricionales.",
+          "Verificar el sistema de riego y la humedad del suelo en \u00e1reas con valores de NDVI bajos para descartar o confirmar estr\u00e9s h\u00eddrico.",
+          "Considerar la realizaci\u00f3n de muestreos de suelo en parcelas heterog\u00e9neas para ajustar pr\u00e1cticas de manejo y fertilizaci\u00f3n."
+        ],
+        "confidence": "baja",
+        "rationale": "La confianza en el an\u00e1lisis es baja debido a la alta cobertura nubosa (49.768713%), que puede interferir significativamente con la precisi\u00f3n de los datos de NDVI. Adem\u00e1s, la desviaci\u00f3n est\u00e1ndar alta (0.164) sugiere una gran variabilidad en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, lo que requiere verificaci\u00f3n en campo para un diagn\u00f3stico preciso.",
+        "alerts": [
+          "Alta heterogeneidad en la salud de la vegetaci\u00f3n que puede indicar problemas localizados o diferentes etapas de crecimiento.",
+          "Cobertura nubosa alta que reduce la confiabilidad de los datos de NDVI."
+        ],
+        "next_actions": [
+          "Programar inspecciones de campo para las pr\u00f3ximas semanas, priorizando \u00e1reas con NDVI bajo.",
+          "Repetir el an\u00e1lisis de teledetecci\u00f3n una vez que se disponga de im\u00e1genes satelitales con menor cobertura nubosa."
+        ]
+      }
+    },
+    {
+      "id": "e4f118f7c3ff",
+      "created_at": "2025-11-09T22:22:55.541214",
+      "product_id": "096de1f1-41d9-44dd-8384-dc4e97d287ab",
+      "product_name": "S2B_MSIL2A_20241029T152649_N0511_R025_T18PWS_20241029T192504.SAFE",
+      "acquisition_date": "2024-10-29T15:26:49.024000Z",
+      "cloud_cover": 49.768713,
+      "bbox": [
+        -74.26495348939993,
+        10.806612510600072,
+        -74.25058051060007,
+        10.820985489399927
+      ],
+      "ndvi_tif": "assets/ndvi/ndvi_e4f118f7c3ff.tif",
+      "ndvi_png": "assets/thumbs/ndvi_e4f118f7c3ff.png",
+      "statistics": {
+        "mean": 0.23578742146492004,
+        "std": 0.1709141880273819,
+        "min": -1.0,
+        "max": 0.5911017060279846,
+        "histogram": {
+          "muy_bajo": 9660,
+          "bajo": 11684,
+          "moderado": 4096,
+          "bueno": 0,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La salud general del cultivo en la regi\u00f3n analizada es preocupante, con un NDVI promedio indicativo de vegetaci\u00f3n escasa o estresada. La alta desviaci\u00f3n est\u00e1ndar sugiere una heterogeneidad significativa en las condiciones de los cultivos, lo que podr\u00eda indicar la presencia de \u00e1reas con diferentes niveles de estr\u00e9s o etapas de crecimiento.",
+        "health_status": "preocupante",
+        "recommendations": [
+          "Realizar inspecciones visuales en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s como plagas, enfermedades o deficiencias nutricionales.",
+          "Verificar la humedad del suelo en diferentes profundidades, especialmente en las zonas con valores de NDVI muy bajos, para evaluar la necesidad de ajustes en el riego.",
+          "Considerar la toma de muestras de suelo en \u00e1reas heterog\u00e9neas para analizar nutrientes y textura, lo cual puede ayudar a ajustar las pr\u00e1cticas de fertilizaci\u00f3n y manejo del agua."
+        ],
+        "confidence": "baja",
+        "rationale": "La confianza en el an\u00e1lisis es baja debido a la alta cobertura nubosa (49.77%), lo que reduce significativamente la fiabilidad de los datos de NDVI. Adem\u00e1s, la alta desviaci\u00f3n est\u00e1ndar (0.171) indica una gran variabilidad en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, complicando la interpretaci\u00f3n precisa sin inspecci\u00f3n visual.",
+        "alerts": [
+          "Alta heterogeneidad en la salud de la vegetaci\u00f3n, lo que puede indicar problemas localizados o diferencias en las etapas de crecimiento.",
+          "Cobertura nubosa elevada, lo que afecta la precisi\u00f3n de los datos de NDVI y puede ocultar problemas subyacentes en partes del \u00e1rea analizada."
+        ],
+        "next_actions": [
+          "Inspecci\u00f3n de campo para evaluar visualmente la condici\u00f3n de los cultivos y confirmar las observaciones del NDVI.",
+          "Programar una nueva toma de im\u00e1genes satelitales para cuando se prevea una menor cobertura nubosa, con el fin de obtener datos m\u00e1s precisos y confiables."
+        ]
+      }
+    },
+    {
+      "id": "a2cbf45c4d25",
+      "created_at": "2025-11-09T22:36:24.313331",
+      "product_id": "096de1f1-41d9-44dd-8384-dc4e97d287ab",
+      "product_name": "S2B_MSIL2A_20241029T152649_N0511_R025_T18PWS_20241029T192504.SAFE",
+      "acquisition_date": "2024-10-29T15:26:49.024000Z",
+      "cloud_cover": 49.768713,
+      "bbox": [
+        -74.27207048939992,
+        10.795929510600072,
+        -74.25769751060007,
+        10.810302489399927
+      ],
+      "ndvi_tif": "assets/ndvi/ndvi_a2cbf45c4d25.tif",
+      "ndvi_png": "assets/thumbs/ndvi_a2cbf45c4d25.png",
+      "statistics": {
+        "mean": 0.2728644907474518,
+        "std": 0.17556391656398773,
+        "min": -1.0,
+        "max": 0.6338486671447754,
+        "histogram": {
+          "muy_bajo": 7701,
+          "bajo": 11122,
+          "moderado": 6429,
+          "bueno": 28,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La salud general del cultivo en la regi\u00f3n analizada es preocupante, con un NDVI promedio que indica vegetaci\u00f3n escasa o estresada. La alta desviaci\u00f3n est\u00e1ndar sugiere una heterogeneidad significativa en el estado de la vegetaci\u00f3n, lo que podr\u00eda indicar la presencia de \u00e1reas con diferentes niveles de estr\u00e9s o etapas de crecimiento.",
+        "health_status": "preocupante",
+        "recommendations": [
+          "Realizar una inspecci\u00f3n visual detallada en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s, como plagas o enfermedades.",
+          "Verificar la humedad del suelo en las zonas con NDVI bajo para evaluar si el estr\u00e9s h\u00eddrico es un factor contribuyente.",
+          "Considerar la implementaci\u00f3n de un programa de manejo de nutrientes para \u00e1reas con vegetaci\u00f3n escasa, basado en an\u00e1lisis de suelo."
+        ],
+        "confidence": "baja",
+        "rationale": "El an\u00e1lisis se ve afectado por una cobertura nubosa significativa (49.768713%), lo que reduce la confianza en los datos del NDVI. Adem\u00e1s, la alta desviaci\u00f3n est\u00e1ndar (0.176) indica una gran variabilidad en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, lo que complica la interpretaci\u00f3n general.",
+        "alerts": [
+          "Alta variabilidad en la salud de la vegetaci\u00f3n, posiblemente debido a heterogeneidad en las pr\u00e1cticas de manejo o en las condiciones del suelo.",
+          "Cobertura nubosa elevada que afecta la confiabilidad de los datos de NDVI."
+        ],
+        "next_actions": [
+          "Solicitar im\u00e1genes satelitales adicionales con menor cobertura nubosa para mejorar la precisi\u00f3n del an\u00e1lisis.",
+          "Programar muestreo de suelo y an\u00e1lisis foliar en \u00e1reas representativas para ajustar las pr\u00e1cticas de manejo agron\u00f3mico."
+        ]
+      }
+    }
+  ]
+}
