@@ -8,8 +8,10 @@ import os
 import uuid
 from datetime import datetime, timedelta
 import logging
+from fastapi.middleware.cors import CORSMiddleware 
 
-from src.core import copernicus_client, processing, storage
+from src.core import processing, storage
+from src.core.tile_manager import get_tile_manager
 from src.openai_agent.agent_prompt import analyze_with_openai
 
 logging.basicConfig(level=logging.INFO)
@@ -17,31 +19,35 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="AlunaIA - Monitoreo de Cultivos",
-    description="API para análisis de cultivos usando Sentinel-2 y IA",
-    version="1.0.0"
+    description="API para análisis de cultivos usando Sentinel-2 pre-descargado y IA",
+    version="2.0.0"
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:4200",
+        "http://127.0.0.1:4200",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 class AnalyzeRequest(BaseModel):
     lat: Optional[float] = Field(None, description="Latitud del punto central")
     lon: Optional[float] = Field(None, description="Longitud del punto central")
     bbox: Optional[List[float]] = Field(None, description="BoundingBox [minx,miny,maxx,maxy]")
     buffer_m: int = Field(500, description="Buffer en metros (si se usa lat/lon)")
-    date_from: Optional[str] = Field(None, description="Fecha inicio YYYY-MM-DD")
-    date_to: Optional[str] = Field(None, description="Fecha fin YYYY-MM-DD")
-    max_cloud_cover: int = Field(30, description="Cobertura nubosa máxima (%)")
-    analysis_type: str = Field("ndvi", description="Tipo de análisis")
+    month: str = Field(..., description="Mes a analizar (formato: YYYY-MM)")
     message: str = Field("", description="Pregunta o contexto adicional")
 
     class Config:
         json_schema_extra = {
             "example": {
-                "lat": 10.4631,
-                "lon": -73.2532,
+                "lat": 10.7194,
+                "lon": -74.2333,
                 "buffer_m": 1000,
-                "date_from": "2024-10-01",
-                "date_to": "2024-10-31",
-                "max_cloud_cover": 20,
-                "message": "¿Hay signos de estrés hídrico?"
+                "month": "2024-10",
+                "message": "Análisis de zona bananera"
             }
         }
 
@@ -53,38 +59,64 @@ def bbox_from_point(lat: float, lon: float, buffer_m: int = 500) -> List[float]:
 
 @app.get("/")
 def root():
+    """Información del servicio"""
+    tile_manager = get_tile_manager()
+    coverage = tile_manager.get_tile_coverage_summary()
+    
     return {
         "service": "AlunaIA - Monitoreo de Cultivos",
+        "version": "2.0.0",
         "status": "active",
+        "coverage": {
+            "tiles_available": list(coverage.keys()),
+            "months_available": sorted(set(
+                month for tile in coverage.values() 
+                for month in tile["months_available"]
+            ))
+        },
         "endpoints": {
             "analyze": "/analyze (POST)",
+            "coverage": "/coverage (GET)",
             "health": "/health (GET)"
         }
     }
 
 @app.get("/health")
 def health_check():
-    """Verifica el estado del servicio y credenciales"""
+    """Verifica el estado del servicio"""
     try:
-        # Verificar credenciales
-        token = copernicus_client.get_token()
+        tile_manager = get_tile_manager()
+        coverage = tile_manager.get_tile_coverage_summary()
+        
         return {
             "status": "healthy",
-            "copernicus": "connected",
+            "tiles_loaded": len(coverage),
+            "total_products": sum(t["total_products"] for t in coverage.values()),
             "timestamp": datetime.utcnow().isoformat()
         }
     except Exception as e:
         return {
             "status": "unhealthy",
-            "copernicus": "disconnected",
             "error": str(e),
             "timestamp": datetime.utcnow().isoformat()
         }
 
+@app.get("/coverage")
+def get_coverage():
+    """Retorna información de cobertura de tiles disponibles"""
+    try:
+        tile_manager = get_tile_manager()
+        return {
+            "success": True,
+            "coverage": tile_manager.get_tile_coverage_summary()
+        }
+    except Exception as e:
+        raise HTTPException(500, f"Error obteniendo cobertura: {str(e)}")
+
 @app.post("/analyze")
 async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
     """
-    Analiza un área de interés (AOI) usando imágenes Sentinel-2
+    Analiza un área de interés (AOI) usando tiles Sentinel-2 pre-descargados
     
     Retorna:
         - Imágenes NDVI
@@ -92,6 +124,8 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
         - Análisis interpretativo con IA
     """
     try:
+        tile_manager = get_tile_manager()
+        
         # 1. Determinar BBox
         if req.bbox is None:
             if req.lat is None or req.lon is None:
@@ -102,59 +136,57 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
             bbox = req.bbox
             logger.info(f"📦 BBox proporcionado: {bbox}")
 
-        # 2. Determinar ventana temporal
-        if req.date_from is None:
-            date_to = datetime.utcnow().date()
-            date_from = date_to - timedelta(days=30)  # Últimos 30 días
+        # 2. Encontrar tile(s) que cubren el área
+        if req.lat and req.lon:
+            matching_tiles = tile_manager.find_tiles_for_point(req.lat, req.lon)
         else:
-            date_from = datetime.strptime(req.date_from, "%Y-%m-%d").date()
-            date_to = datetime.strptime(req.date_to, "%Y-%m-%d").date() if req.date_to else datetime.utcnow().date()
-
-        logger.info(f"📅 Período: {date_from} a {date_to}")
-
-        # 3. Buscar y descargar escenas
-        target_dir = "assets/raw"
-        os.makedirs(target_dir, exist_ok=True)
+            matching_tiles = tile_manager.find_tiles_for_bbox(bbox)
         
-        products = copernicus_client.search_and_download(
-            bbox=bbox,
-            date_from=date_from.strftime("%Y-%m-%d"),
-            date_to=date_to.strftime("%Y-%m-%d"),
-            target_dir=target_dir,
-            max_cloud_cover=req.max_cloud_cover,
-            max_products=3  # Limitar a 3 productos más recientes
-        )
+        if not matching_tiles:
+            raise HTTPException(
+                404, 
+                f"No hay tiles disponibles para el área especificada. "
+                f"Tiles disponibles: {list(tile_manager.index['tiles'].keys())}"
+            )
         
-        if not products:
-            raise HTTPException(404, "No se encontraron imágenes para el área y período especificados")
-
-        logger.info(f"✓ {len(products)} productos descargados")
-
-        # 4. Seleccionar el primer producto CON bandas válidas
-        product = None
-        for p in products:
-            if 'B04' in p.get('bands', {}) and 'B08' in p.get('bands', {}):
-                product = p
-                logger.info(f"✓ Producto seleccionado: {p['product_name'][:50]}...")
-                break
+        logger.info(f"🗺️  Tiles que cubren el área: {matching_tiles}")
         
-        if product is None:
-            raise HTTPException(500, "Ningún producto descargado tiene las bandas necesarias (B04, B08)")
+        # 3. Seleccionar tile (usar el primero si hay múltiples)
+        tile_id = matching_tiles[0]
+        if len(matching_tiles) > 1:
+            logger.warning(f"⚠️  Múltiples tiles encontrados, usando: {tile_id}")
         
-        red_path = product['bands']['B04']
-        nir_path = product['bands']['B08']
-
+        # 4. Buscar producto para el mes solicitado
+        product = tile_manager.find_best_product(tile_id, req.month)
+        
+        if not product:
+            available_months = tile_manager.get_available_months(tile_id)
+            raise HTTPException(
+                404,
+                f"No hay productos para {tile_id} en {req.month}. "
+                f"Meses disponibles: {available_months}"
+            )
+        
+        logger.info(f"📡 Producto seleccionado: {product['product_name']}")
+        logger.info(f"   Fecha: {product['date']}")
+        
+        # 5. Extraer bandas si no existen
+        bands = tile_manager.extract_bands_if_needed(product)
+        
+        if not bands or 'B04' not in bands or 'B08' not in bands:
+            raise HTTPException(
+                500,
+                f"No se pudieron extraer las bandas necesarias (B04, B08) del producto"
+            )
+        
+        red_path = bands['B04']
+        nir_path = bands['B08']
+        
         logger.info(f"🎨 Procesando bandas...")
         logger.info(f"   Red: {red_path}")
         logger.info(f"   NIR: {nir_path}")
 
-        # Verificar que los archivos existen
-        if not os.path.exists(red_path):
-            raise HTTPException(500, f"Banda Red no encontrada: {red_path}")
-        if not os.path.exists(nir_path):
-            raise HTTPException(500, f"Banda NIR no encontrada: {nir_path}")
-
-        # 5. Recortar a BBox y calcular NDVI
+        # 6. Recortar a BBox y calcular NDVI
         try:
             red_arr, red_profile = processing.crop_to_bbox(red_path, bbox)
             nir_arr, nir_profile = processing.crop_to_bbox(nir_path, bbox)
@@ -164,15 +196,19 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
 
         ndvi = processing.compute_ndvi(nir_arr, red_arr)
         
-        # 6. Guardar resultados (usar estructura existente)
+        # 7. Guardar resultados
         result_id = uuid.uuid4().hex[:12]
         
-        # Usar directorios existentes: ndvi/ y thumbs/
-        os.makedirs("assets/ndvi", exist_ok=True)
-        os.makedirs("assets/thumbs", exist_ok=True)
+        # Usar directorios organizados por mes
+        month_dir = Path("assets") / req.month
+        ndvi_dir = month_dir / "ndvi"
+        thumbs_dir = month_dir / "thumbs"
         
-        ndvi_tif = f"assets/ndvi/ndvi_{result_id}.tif"
-        ndvi_png = f"assets/thumbs/ndvi_{result_id}.png"
+        ndvi_dir.mkdir(parents=True, exist_ok=True)
+        thumbs_dir.mkdir(parents=True, exist_ok=True)
+        
+        ndvi_tif = str(ndvi_dir / f"ndvi_{result_id}.tif")
+        ndvi_png = str(thumbs_dir / f"ndvi_{result_id}.png")
         
         processing.save_ndvi_geotiff(ndvi, red_profile, ndvi_tif)
         processing.create_ndvi_visualization(ndvi, ndvi_png)
@@ -181,7 +217,7 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
         logger.info(f"   TIF: {ndvi_tif}")
         logger.info(f"   PNG: {ndvi_png}")
 
-        # 7. Calcular estadísticas
+        # 8. Calcular estadísticas
         import numpy as np
         
         valid_pixels = ndvi[~np.isnan(ndvi)]
@@ -190,7 +226,6 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
         min_ndvi = float(np.min(valid_pixels))
         max_ndvi = float(np.max(valid_pixels))
         
-        # Histograma de valores
         histogram = {
             "muy_bajo": int(np.sum(valid_pixels < 0.2)),
             "bajo": int(np.sum((valid_pixels >= 0.2) & (valid_pixels < 0.4))),
@@ -199,7 +234,7 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
             "excelente": int(np.sum(valid_pixels >= 0.8))
         }
 
-        # 8. Análisis con IA
+        # 9. Análisis con IA
         logger.info(f"🤖 Generando análisis con IA...")
         
         agent_payload = {
@@ -210,20 +245,20 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
             "histogram": histogram,
             "bbox": bbox,
             "date": product['date'],
-            "cloud_cover": product['cloud_cover'],
+            "cloud_cover": None,  # No tenemos este dato en el índice
             "message": req.message
         }
         
         agent_response = analyze_with_openai(agent_payload)
 
-        # 9. Guardar metadata
+        # 10. Guardar metadata
         scene_record = {
             "id": result_id,
             "created_at": datetime.utcnow().isoformat(),
-            "product_id": product['product_id'],
+            "tile_id": tile_id,
             "product_name": product['product_name'],
             "acquisition_date": product['date'],
-            "cloud_cover": product['cloud_cover'],
+            "month": req.month,
             "bbox": bbox,
             "ndvi_tif": ndvi_tif,
             "ndvi_png": ndvi_png,
@@ -239,15 +274,16 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
         
         storage.add_scene_record(scene_record)
 
-        # 10. Preparar respuesta
+        # 11. Preparar respuesta
         return {
             "success": True,
             "result_id": result_id,
+            "tile_id": tile_id,
             "acquisition_date": product['date'],
-            "cloud_cover": product['cloud_cover'],
+            "month": req.month,
             "images": {
-                "ndvi_png": f"/thumbs/ndvi_{result_id}.png",
-                "ndvi_tif": f"/ndvi/ndvi_{result_id}.tif"
+                "ndvi_png": f"/{req.month}/thumbs/ndvi_{result_id}.png",
+                "ndvi_tif": f"/{req.month}/ndvi/ndvi_{result_id}.tif"
             },
             "statistics": {
                 "mean_ndvi": round(mean_ndvi, 3),
@@ -259,8 +295,7 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
             "analysis": agent_response,
             "metadata": {
                 "bbox": bbox,
-                "date_range": f"{date_from} to {date_to}",
-                "max_cloud_cover": req.max_cloud_cover
+                "product_name": product['product_name']
             }
         }
 
@@ -270,26 +305,26 @@ async def analyze(req: AnalyzeRequest, background_tasks: BackgroundTasks):
         logger.error(f"❌ Error en análisis: {e}", exc_info=True)
         raise HTTPException(500, f"Error procesando análisis: {str(e)}")
 
-@app.get("/thumbs/{filename}")
-async def get_thumbnail(filename: str):
-    """Descarga thumbnails (imágenes PNG)"""
-    file_path = f"assets/thumbs/{filename}"
+@app.get("/{month}/thumbs/{filename}")
+async def get_thumbnail(month: str, filename: str):
+    """Descarga thumbnails (imágenes PNG) organizados por mes"""
+    file_path = f"assets/{month}/thumbs/{filename}"
     
     if not os.path.exists(file_path):
         raise HTTPException(404, "Thumbnail no encontrado")
     
     return FileResponse(file_path, media_type="image/png")
 
-@app.get("/ndvi/{filename}")
-async def get_ndvi_geotiff(filename: str):
-    """Descarga archivos NDVI GeoTIFF"""
-    file_path = f"assets/ndvi/{filename}"
+@app.get("/{month}/ndvi/{filename}")
+async def get_ndvi_geotiff(month: str, filename: str):
+    """Descarga archivos NDVI GeoTIFF organizados por mes"""
+    file_path = f"assets/{month}/ndvi/{filename}"
     
     if not os.path.exists(file_path):
         raise HTTPException(404, "Archivo NDVI no encontrado")
-    
+     
     return FileResponse(file_path, media_type="image/tiff")
-
+ 
 @app.get("/history")
 def get_history(limit: int = 10):
     """Obtiene historial de análisis"""
@@ -301,78 +336,3 @@ def get_history(limit: int = 10):
         "total": len(scenes),
         "scenes": scenes[-limit:][::-1]  # Más recientes primero
     }
-
-@app.get("/cache/stats")
-def get_cache_statistics():
-    """
-    Obtiene estadísticas del sistema de caché
-    
-    Muestra cuántos productos están cacheados, espacio usado, etc.
-    """
-    from src.core import cache_manager
-    
-    try:
-        stats = cache_manager.get_cache_stats()
-        return {
-            "success": True,
-            "cache": stats
-        }
-    except Exception as e:
-        logger.error(f"❌ Error obteniendo estadísticas de caché: {e}")
-        return {
-            "success": False,
-            "error": str(e)
-        }
-
-@app.post("/cache/clean")
-def clean_cache(max_age_days: int = 30):
-    """
-    Limpia productos del caché que no se han usado recientemente
-    
-    Args:
-        max_age_days: días sin uso antes de eliminar (default: 30)
-    """
-    from src.core import cache_manager
-    
-    try:
-        logger.info(f"🧹 Iniciando limpieza de caché (productos > {max_age_days} días)...")
-        cache_manager.clean_old_cache(max_age_days)
-        
-        # Obtener nuevas estadísticas
-        stats = cache_manager.get_cache_stats()
-        
-        return {
-            "success": True,
-            "message": "Limpieza de caché completada",
-            "cache_stats": stats
-        }
-    except Exception as e:
-        logger.error(f"❌ Error limpiando caché: {e}")
-        raise HTTPException(500, f"Error limpiando caché: {str(e)}")
-
-@app.delete("/cache/clear")
-def clear_all_cache():
-    """
-    ⚠️ ELIMINA TODO EL CACHÉ (usar con precaución)
-    """
-    from src.core import cache_manager
-    import shutil
-    
-    try:
-        logger.warning("⚠️  Eliminando TODO el caché...")
-        
-        # Eliminar directorio de caché completo
-        cache_dir = Path(cache_manager.CACHE_DIR)
-        if cache_dir.exists():
-            shutil.rmtree(cache_dir)
-        
-        # Reinicializar caché vacío
-        cache_manager.init_cache()
-        
-        return {
-            "success": True,
-            "message": "Todo el caché ha sido eliminado"
-        }
-    except Exception as e:
-        logger.error(f"❌ Error eliminando caché: {e}")
-        raise HTTPException(500, f"Error eliminando caché: {str(e)}")

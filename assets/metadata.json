@@ -1,194 +1,674 @@
 {
   "scenes": [
     {
-      "id": "145b286c8e5a",
-      "created_at": "2025-11-09T21:22:28.802908",
-      "product_id": "436c4cf7-361c-4913-9cfa-5df5c27350c7",
-      "product_name": "S2A_MSIL2A_20241027T153631_N0511_R068_T18PWT_20241027T205349.SAFE",
-      "acquisition_date": "2024-10-27T15:36:31.024000Z",
-      "cloud_cover": 14.281224,
+      "id": "4353f57ce5b8",
+      "created_at": "2025-11-10T03:39:33.098420",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20251019T152701_N0511_R025_T18PWT_20251019T215118.SAFE",
+      "acquisition_date": "2025-10-19",
+      "month": "2025-10",
       "bbox": [
-        -74.79608648939993,
-        10.980613510600072,
-        -74.78171351060007,
-        10.994986489399928
+        -74.07331416643743,
+        11.297108635862175,
+        -74.0553479429376,
+        11.315074859361994
       ],
-      "ndvi_tif": "assets/ndvi/ndvi_145b286c8e5a.tif",
-      "ndvi_png": "assets/thumbs/ndvi_145b286c8e5a.png",
+      "ndvi_tif": "assets\\2025-10\\ndvi\\ndvi_4353f57ce5b8.tif",
+      "ndvi_png": "assets\\2025-10\\thumbs\\ndvi_4353f57ce5b8.png",
       "statistics": {
-        "mean": 0.11406286060810089,
-        "std": 0.10098578780889511,
-        "min": -0.11866696923971176,
-        "max": 0.5970503091812134,
+        "mean": 0.6299356818199158,
+        "std": 0.13196921348571777,
+        "min": -1.0,
+        "max": 0.7319409847259521,
         "histogram": {
-          "muy_bajo": 20884,
-          "bajo": 3965,
-          "moderado": 431,
-          "bueno": 0,
+          "muy_bajo": 247,
+          "bajo": 1,
+          "moderado": 3005,
+          "bueno": 36347,
           "excelente": 0
         }
       },
       "agent_analysis": {
-        "summary": "La salud general del cultivo en la regi\u00f3n analizada es preocupante, con un NDVI promedio significativamente bajo que indica una cobertura vegetal escasa o estr\u00e9s severo en la mayor\u00eda de las \u00e1reas. La presencia de valores muy bajos de NDVI sugiere suelos desnudos o vegetaci\u00f3n muerta en gran parte del \u00e1rea de inter\u00e9s.",
-        "health_status": "preocupante",
+        "summary": "La vegetaci\u00f3n en la zona muestra un estado generalmente saludable con un NDVI promedio de 0.63, indicando cultivos vigorosos. Sin embargo, la desviaci\u00f3n est\u00e1ndar de 0.132 sugiere cierta heterogeneidad en el \u00e1rea, posiblemente debido a diferentes etapas de crecimiento o problemas localizados. La ausencia de valores en el rango 'excelente' y la presencia de valores muy bajos sugieren \u00e1reas de no vegetaci\u00f3n o agua.",
+        "health_status": "bueno",
         "recommendations": [
-          "Realizar una inspecci\u00f3n visual detallada de las \u00e1reas con NDVI muy bajo para identificar suelos desnudos o vegetaci\u00f3n muerta y determinar las causas subyacentes.",
-          "Implementar medidas de manejo de agua, como sistemas de riego eficientes o t\u00e9cnicas de conservaci\u00f3n de agua, especialmente en \u00e1reas con estr\u00e9s h\u00eddrico indicado por NDVI bajo.",
-          "Evaluar la necesidad de intervenciones agron\u00f3micas, como fertilizaci\u00f3n o control de plagas, para \u00e1reas con vegetaci\u00f3n escasa o estresada."
+          "Realizar inspecciones de campo en \u00e1reas con NDVI bajo para identificar posibles problemas localizados.",
+          "Considerar la uniformidad de la etapa de crecimiento de los cultivos para manejar la heterogeneidad observada.",
+          "Verificar la presencia de cuerpos de agua o zonas sin vegetaci\u00f3n para confirmar la interpretaci\u00f3n de valores muy bajos de NDVI."
         ],
         "confidence": "media",
-        "rationale": "La confianza en el an\u00e1lisis es media debido a una cobertura nubosa moderada del 14.281224%, lo que podr\u00eda afectar ligeramente la precisi\u00f3n de los valores de NDVI. Adem\u00e1s, la desviaci\u00f3n est\u00e1ndar relativamente alta (0.101) indica una heterogeneidad significativa en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s. La distribuci\u00f3n del histograma confirma que la mayor\u00eda de la vegetaci\u00f3n est\u00e1 en condiciones muy bajas a bajas.",
+        "rationale": "La confianza en el an\u00e1lisis es media debido a la falta de informaci\u00f3n sobre la cobertura nubosa y la presencia de una desviaci\u00f3n est\u00e1ndar relativamente alta. La fecha reciente de adquisici\u00f3n de los datos y el rango predominante de NDVI en 'bueno' apoyan la salud general de la vegetaci\u00f3n.",
         "alerts": [
-          "Extensa \u00e1rea con suelo desnudo o vegetaci\u00f3n muerta.",
-          "Significativa heterogeneidad en la salud de la vegetaci\u00f3n, indicando posibles problemas localizados."
+          "Heterogeneidad en la vegetaci\u00f3n que podr\u00eda indicar problemas localizados o diferentes etapas de crecimiento.",
+          "Presencia de valores muy bajos de NDVI, indicando zonas de no vegetaci\u00f3n o agua."
         ],
         "next_actions": [
-          "Priorizar la evaluaci\u00f3n de \u00e1reas con NDVI muy bajo para acciones correctivas inmediatas.",
-          "Monitorear la evoluci\u00f3n de la salud del cultivo con im\u00e1genes satelitales subsiguientes para evaluar la efectividad de las medidas implementadas."
+          "Inspecci\u00f3n visual en \u00e1reas con valores bajos de NDVI para identificar causas espec\u00edficas.",
+          "An\u00e1lisis de la distribuci\u00f3n de etapas de crecimiento entre los cultivos para mejorar la homogeneidad."
         ]
       }
     },
     {
-      "id": "e776d379a69a",
-      "created_at": "2025-11-09T22:07:29.537656",
-      "product_id": "096de1f1-41d9-44dd-8384-dc4e97d287ab",
-      "product_name": "S2B_MSIL2A_20241029T152649_N0511_R025_T18PWS_20241029T192504.SAFE",
-      "acquisition_date": "2024-10-29T15:26:49.024000Z",
-      "cloud_cover": 49.768713,
+      "id": "5b0005e09a9a",
+      "created_at": "2025-11-10T03:42:02.516999",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20251019T152701_N0511_R025_T18PWT_20251019T215118.SAFE",
+      "acquisition_date": "2025-10-19",
+      "month": "2025-10",
       "bbox": [
-        -74.15869248939993,
-        10.807062510600073,
-        -74.14431951060007,
-        10.821435489399928
+        -74.04842326677922,
+        11.289533678080918,
+        -74.0304570432794,
+        11.307499901580737
       ],
-      "ndvi_tif": "assets/ndvi/ndvi_e776d379a69a.tif",
-      "ndvi_png": "assets/thumbs/ndvi_e776d379a69a.png",
+      "ndvi_tif": "assets\\2025-10\\ndvi\\ndvi_5b0005e09a9a.tif",
+      "ndvi_png": "assets\\2025-10\\thumbs\\ndvi_5b0005e09a9a.png",
       "statistics": {
-        "mean": 0.5107119679450989,
-        "std": 0.16387628018856049,
+        "mean": 0.6346208453178406,
+        "std": 0.12122325599193573,
         "min": -1.0,
-        "max": 0.6771255135536194,
+        "max": 0.7665480375289917,
         "histogram": {
-          "muy_bajo": 975,
-          "bajo": 3194,
-          "moderado": 15012,
-          "bueno": 6259,
+          "muy_bajo": 199,
+          "bajo": 89,
+          "moderado": 4317,
+          "bueno": 34995,
           "excelente": 0
         }
       },
       "agent_analysis": {
-        "summary": "La salud general del cultivo en el \u00e1rea de inter\u00e9s muestra una condici\u00f3n moderada con signos de heterogeneidad significativa y una cobertura nubosa alta que afecta la confianza de los datos. La presencia de valores muy bajos de NDVI sugiere \u00e1reas de no vegetaci\u00f3n o vegetaci\u00f3n muerta, mientras que la amplia desviaci\u00f3n est\u00e1ndar indica variabilidad en la salud de la vegetaci\u00f3n, posiblemente debido a diferentes etapas de crecimiento o problemas localizados.",
+        "summary": "La vegetaci\u00f3n en la zona analizada muestra un estado generalmente bueno, con un NDVI promedio de 0.635 indicando una vegetaci\u00f3n saludable y cultivos vigorosos. Sin embargo, la desviaci\u00f3n est\u00e1ndar de 0.121 sugiere cierta heterogeneidad en el \u00e1rea, posiblemente debido a variaciones en el estado de los cultivos o presencia de \u00e1reas no cultivadas.",
+        "health_status": "bueno",
+        "recommendations": [
+          "Realizar inspecciones visuales en las \u00e1reas identificadas con valores de NDVI m\u00e1s bajos para determinar la causa de la variabilidad, como estr\u00e9s h\u00eddrico o presencia de plagas.",
+          "Considerar la implementaci\u00f3n de riego suplementario o ajustes en el manejo del cultivo en \u00e1reas con NDVI bajo para mejorar la uniformidad y salud de la vegetaci\u00f3n.",
+          "Analizar la distribuci\u00f3n del NDVI para identificar y manejar espec\u00edficamente las \u00e1reas con valores 'bajo' a 'moderado', lo cual podr\u00eda indicar estr\u00e9s o desarrollo insuficiente."
+        ],
+        "confidence": "media",
+        "rationale": "Aunque la cobertura nubosa no se especific\u00f3, la presencia de valores de NDVI muy bajos hasta muy altos sugiere una variabilidad significativa que necesita ser investigada m\u00e1s a fondo. La desviaci\u00f3n est\u00e1ndar relativamente alta refuerza la necesidad de inspecci\u00f3n detallada en el terreno.",
+        "alerts": [
+          "Heterogeneidad en la vegetaci\u00f3n detectada, posible indicaci\u00f3n de \u00e1reas con estr\u00e9s o desarrollo insuficiente.",
+          "Presencia de valores de NDVI muy bajos, lo cual podr\u00eda indicar \u00e1reas de agua, suelo desnudo o vegetaci\u00f3n muerta que requieren atenci\u00f3n."
+        ],
+        "next_actions": [
+          "Programar inspecciones de campo para las pr\u00f3ximas semanas para evaluar la condici\u00f3n actual de los cultivos y determinar la necesidad de intervenciones agron\u00f3micas.",
+          "Utilizar los datos del histograma para priorizar las \u00e1reas de inspecci\u00f3n, comenzando por aquellas con valores de NDVI 'bajo' a 'moderado'."
+        ]
+      }
+    },
+    {
+      "id": "ccc9ffec0673",
+      "created_at": "2025-11-10T03:43:59.625867",
+      "tile_id": "T18PWS",
+      "product_name": "S2C_MSIL2A_20251019T152701_N0511_R025_T18PWS_20251019T215118.SAFE",
+      "acquisition_date": "2025-10-19",
+      "month": "2025-10",
+      "bbox": [
+        -74.19403502977971,
+        10.510408429318652,
+        -74.17606880627989,
+        10.52837465281847
+      ],
+      "ndvi_tif": "assets\\2025-10\\ndvi\\ndvi_ccc9ffec0673.tif",
+      "ndvi_png": "assets\\2025-10\\thumbs\\ndvi_ccc9ffec0673.png",
+      "statistics": {
+        "mean": 0.32281434535980225,
+        "std": 0.2571510672569275,
+        "min": -1.0,
+        "max": 0.7410829067230225,
+        "histogram": {
+          "muy_bajo": 14680,
+          "bajo": 9631,
+          "moderado": 7325,
+          "bueno": 8162,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La zona analizada muestra signos de vegetaci\u00f3n moderadamente estresada, con una salud general que requiere atenci\u00f3n. La alta desviaci\u00f3n est\u00e1ndar indica una heterogeneidad significativa en el estado de la vegetaci\u00f3n, sugiriendo que algunas \u00e1reas est\u00e1n considerablemente m\u00e1s afectadas que otras.",
+        "health_status": "preocupante",
+        "recommendations": [
+          "Realizar inspecciones visuales en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s, como plagas o enfermedades.",
+          "Verificar el sistema de riego y la humedad del suelo en las \u00e1reas con valores de NDVI bajos para asegurar que la vegetaci\u00f3n reciba suficiente agua, especialmente relevante dado el contexto de la estaci\u00f3n lluviosa.",
+          "Realizar muestreos de suelo en \u00e1reas heterog\u00e9neas para identificar y corregir posibles deficiencias nutricionales."
+        ],
+        "confidence": "media",
+        "rationale": "La falta de datos sobre la cobertura nubosa impide una evaluaci\u00f3n completa de la confiabilidad de los datos, pero la reciente fecha de adquisici\u00f3n y la alta desviaci\u00f3n est\u00e1ndar sugieren que los datos son lo suficientemente recientes y relevantes para indicar problemas actuales en la vegetaci\u00f3n. La amplia gama de valores NDVI, desde muy bajos hasta moderadamente altos, refleja una variabilidad significativa en la salud de la vegetaci\u00f3n.",
+        "alerts": [
+          "Alta variabilidad en la salud de la vegetaci\u00f3n, indicando \u00e1reas de estr\u00e9s significativo junto con \u00e1reas de salud moderada.",
+          "Presencia de valores de NDVI muy bajos, lo que podr\u00eda indicar zonas de agua, suelo desnudo o vegetaci\u00f3n muerta."
+        ],
+        "next_actions": [
+          "Priorizar la evaluaci\u00f3n de \u00e1reas con NDVI bajo (<0.2) para acciones correctivas inmediatas.",
+          "Planificar una estrategia de monitoreo continuo utilizando im\u00e1genes satelitales para seguir la evoluci\u00f3n de la salud de la vegetaci\u00f3n."
+        ]
+      }
+    },
+    {
+      "id": "b971bc03409a",
+      "created_at": "2025-11-10T03:49:54.160266",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20250929T152711_N0511_R025_T18PWT_20250929T195413.SAFE",
+      "acquisition_date": "2025-09-29",
+      "month": "2025-09",
+      "bbox": [
+        -74.18231914080266,
+        11.273541451740304,
+        -74.16435291730284,
+        11.291507675240123
+      ],
+      "ndvi_tif": "assets\\2025-09\\ndvi\\ndvi_b971bc03409a.tif",
+      "ndvi_png": "assets\\2025-09\\thumbs\\ndvi_b971bc03409a.png",
+      "statistics": {
+        "mean": 0.4434056878089905,
+        "std": 0.2102636992931366,
+        "min": -1.0,
+        "max": 0.7354085445404053,
+        "histogram": {
+          "muy_bajo": 4283,
+          "bajo": 9125,
+          "moderado": 17167,
+          "bueno": 9022,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La zona presenta una salud vegetativa moderada con una notable heterogeneidad en el estado de la vegetaci\u00f3n. La ausencia de valores en el rango 'excelente' indica que no hay vegetaci\u00f3n con un vigor excesivamente alto, mientras que la presencia de valores 'muy bajos' sugiere \u00e1reas de no vegetaci\u00f3n o vegetaci\u00f3n muy estresada.",
+        "health_status": "moderado",
+        "recommendations": [
+          "Realizar inspecciones de campo en las \u00e1reas con NDVI bajo para identificar causas espec\u00edficas de estr\u00e9s, como plagas o deficiencias nutricionales.",
+          "Considerar la implementaci\u00f3n de un sistema de riego m\u00e1s eficiente o ajustar el existente para mejorar la homogeneidad de la vegetaci\u00f3n, especialmente si se confirma estr\u00e9s h\u00eddrico.",
+          "Realizar un muestreo de suelo en \u00e1reas de bajo NDVI para evaluar la necesidad de ajustes en la fertilizaci\u00f3n."
+        ],
+        "confidence": "media",
+        "rationale": "La confianza en el an\u00e1lisis es media debido a la ausencia de datos sobre la cobertura nubosa, lo que podr\u00eda afectar la precisi\u00f3n de las mediciones del NDVI. La alta desviaci\u00f3n est\u00e1ndar (0.210) indica una gran variabilidad en la salud de la vegetaci\u00f3n dentro de la zona, lo cual requiere una inspecci\u00f3n m\u00e1s detallada para identificar \u00e1reas problem\u00e1ticas espec\u00edficas.",
+        "alerts": [
+          "Heterogeneidad significativa en la salud de la vegetaci\u00f3n que podr\u00eda indicar problemas localizados de estr\u00e9s h\u00eddrico, plagas o deficiencias nutricionales.",
+          "Presencia de \u00e1reas con NDVI muy bajo, posiblemente indicando suelo desnudo o vegetaci\u00f3n muerta."
+        ],
+        "next_actions": [
+          "Inspecci\u00f3n visual y muestreo en \u00e1reas con NDVI bajo y muy bajo para diagn\u00f3stico preciso.",
+          "Evaluaci\u00f3n y ajuste del sistema de riego basado en los resultados de la inspecci\u00f3n y el muestreo."
+        ]
+      }
+    },
+    {
+      "id": "6d001138c819",
+      "created_at": "2025-11-10T03:50:33.897492",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20250929T152711_N0511_R025_T18PWT_20250929T195413.SAFE",
+      "acquisition_date": "2025-09-29",
+      "month": "2025-09",
+      "bbox": [
+        -74.1635222200263,
+        11.275948759491271,
+        -74.14555599652647,
+        11.29391498299109
+      ],
+      "ndvi_tif": "assets\\2025-09\\ndvi\\ndvi_6d001138c819.tif",
+      "ndvi_png": "assets\\2025-09\\thumbs\\ndvi_6d001138c819.png",
+      "statistics": {
+        "mean": 0.5540953874588013,
+        "std": 0.11240172386169434,
+        "min": -1.0,
+        "max": 0.7135003805160522,
+        "histogram": {
+          "muy_bajo": 569,
+          "bajo": 2512,
+          "moderado": 21461,
+          "bueno": 14858,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La vegetaci\u00f3n en la zona muestra un estado generalmente bueno, con un NDVI promedio de 0.554 indicando cultivos en desarrollo hacia una condici\u00f3n saludable. Sin embargo, la presencia de valores muy bajos y bajos en el histograma sugiere \u00e1reas de estr\u00e9s o suelo desnudo que requieren atenci\u00f3n.",
+        "health_status": "bueno",
+        "recommendations": [
+          "Realizar inspecciones de campo en las \u00e1reas identificadas con NDVI muy bajo y bajo para determinar causas espec\u00edficas de estr\u00e9s o suelo desnudo.",
+          "Considerar la implementaci\u00f3n de pr\u00e1cticas de manejo de agua mejoradas en \u00e1reas con estr\u00e9s h\u00eddrico, especialmente dado el clima tropical con estaci\u00f3n seca.",
+          "Evaluar la necesidad de intervenciones nutricionales o fitosanitarias en \u00e1reas con vegetaci\u00f3n escasa o estresada."
+        ],
+        "confidence": "media",
+        "rationale": "El an\u00e1lisis se basa en un NDVI promedio que indica una buena salud de la vegetaci\u00f3n, pero la desviaci\u00f3n est\u00e1ndar de 0.112 y la distribuci\u00f3n del histograma revelan heterogeneidad en el \u00e1rea. La falta de informaci\u00f3n sobre la cobertura nubosa no permite confirmar la confiabilidad total de los datos, aunque la reciente fecha de adquisici\u00f3n sugiere relevancia.",
+        "alerts": [
+          "\u00c1reas con NDVI muy bajo y bajo que podr\u00edan indicar estr\u00e9s h\u00eddrico, suelo desnudo o presencia de plagas.",
+          "Heterogeneidad en el \u00e1rea que sugiere variabilidad en las condiciones de crecimiento o etapas de desarrollo de los cultivos."
+        ],
+        "next_actions": [
+          "Inspecci\u00f3n visual y muestreo de suelo en \u00e1reas con valores de NDVI muy bajo y bajo.",
+          "Revisi\u00f3n y ajuste de pr\u00e1cticas de riego y manejo nutricional en \u00e1reas identificadas."
+        ]
+      }
+    },
+    {
+      "id": "77b6a6812b87",
+      "created_at": "2025-11-10T03:50:58.835219",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20250929T152711_N0511_R025_T18PWT_20250929T195413.SAFE",
+      "acquisition_date": "2025-09-29",
+      "month": "2025-09",
+      "bbox": [
+        -74.03280208147649,
+        11.306029987630208,
+        -74.01483585797666,
+        11.323996211130027
+      ],
+      "ndvi_tif": "assets\\2025-09\\ndvi\\ndvi_77b6a6812b87.tif",
+      "ndvi_png": "assets\\2025-09\\thumbs\\ndvi_77b6a6812b87.png",
+      "statistics": {
+        "mean": 0.47637033462524414,
+        "std": 0.22243519127368927,
+        "min": -1.0,
+        "max": 0.7456390857696533,
+        "histogram": {
+          "muy_bajo": 5582,
+          "bajo": 5877,
+          "moderado": 12186,
+          "bueno": 15955,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La zona muestra una salud vegetativa moderada con una tendencia hacia buena, indicando una mezcla de cultivos en desarrollo y algunos en buen estado de salud. La amplia desviaci\u00f3n est\u00e1ndar sugiere una heterogeneidad significativa en las condiciones de la vegetaci\u00f3n, posiblemente debido a diferentes etapas de crecimiento o a la presencia de \u00e1reas con estr\u00e9s.",
+        "health_status": "moderado",
+        "recommendations": [
+          "Realizar inspecciones visuales en las \u00e1reas con valores de NDVI bajos para identificar posibles causas de estr\u00e9s o enfermedad.",
+          "Considerar la implementaci\u00f3n de riego suplementario o ajustes en el manejo del agua en zonas con NDVI bajo a moderado, especialmente si se confirma estr\u00e9s h\u00eddrico.",
+          "Evaluar la uniformidad de las pr\u00e1cticas de manejo agr\u00edcola para mejorar la homogeneidad de los cultivos."
+        ],
+        "confidence": "media",
+        "rationale": "La ausencia de datos sobre la cobertura nubosa impide una evaluaci\u00f3n completa de la confianza en los datos. Sin embargo, la reciente fecha de adquisici\u00f3n y la alta desviaci\u00f3n est\u00e1ndar indican que los datos son relativamente actuales pero con variabilidad significativa en la salud de la vegetaci\u00f3n. La presencia de valores de NDVI muy bajos y la ausencia de valores 'excelentes' sugieren \u00e1reas de no vegetaci\u00f3n o vegetaci\u00f3n muy densa, respectivamente.",
+        "alerts": [
+          "Heterogeneidad significativa en la salud de la vegetaci\u00f3n, posible indicador de problemas localizados.",
+          "Presencia de valores de NDVI muy bajos, indicando \u00e1reas sin vegetaci\u00f3n o con agua."
+        ],
+        "next_actions": [
+          "Mapeo detallado de las \u00e1reas con bajo NDVI para acciones correctivas espec\u00edficas.",
+          "Monitoreo continuo con im\u00e1genes satelitales para seguir la evoluci\u00f3n de la salud de la vegetaci\u00f3n."
+        ]
+      }
+    },
+    {
+      "id": "e7b1ee34bc37",
+      "created_at": "2025-11-10T03:51:37.884186",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20250929T152711_N0511_R025_T18PWT_20250929T195413.SAFE",
+      "acquisition_date": "2025-09-29",
+      "month": "2025-09",
+      "bbox": [
+        -74.0320296052802,
+        11.325521340547095,
+        -74.01406338178037,
+        11.343487564046914
+      ],
+      "ndvi_tif": "assets\\2025-09\\ndvi\\ndvi_e7b1ee34bc37.tif",
+      "ndvi_png": "assets\\2025-09\\thumbs\\ndvi_e7b1ee34bc37.png",
+      "statistics": {
+        "mean": 0.6169842481613159,
+        "std": 0.20021365582942963,
+        "min": -1.0,
+        "max": 0.7412731051445007,
+        "histogram": {
+          "muy_bajo": 1167,
+          "bajo": 308,
+          "moderado": 2423,
+          "bueno": 35900,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La vegetaci\u00f3n en la zona muestra en general un estado de salud bueno, con un NDVI promedio de 0.617, indicando cultivos vigorosos. Sin embargo, la alta desviaci\u00f3n est\u00e1ndar de 0.200 sugiere una heterogeneidad significativa en el estado de la vegetaci\u00f3n, desde \u00e1reas con vegetaci\u00f3n muy densa hasta zonas con posible estr\u00e9s h\u00eddrico o suelo desnudo.",
+        "health_status": "bueno",
+        "recommendations": [
+          "Realizar inspecciones de campo en \u00e1reas con valores de NDVI bajos para identificar posibles causas de estr\u00e9s h\u00eddrico, plagas o deficiencias nutricionales.",
+          "Considerar la implementaci\u00f3n de riego suplementario o ajustes en el manejo del agua en zonas con NDVI bajo.",
+          "Evaluar la densidad de siembra y pr\u00e1cticas de manejo en \u00e1reas con alta densidad de vegetaci\u00f3n para evitar competencia excesiva y sobre-fertilizaci\u00f3n."
+        ],
+        "confidence": "media",
+        "rationale": "La confianza en el an\u00e1lisis es media debido a la falta de informaci\u00f3n sobre la cobertura nubosa, lo cual es crucial para evaluar la confiabilidad de los datos de NDVI. La alta desviaci\u00f3n est\u00e1ndar indica una variabilidad considerable en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, lo que requiere una inspecci\u00f3n m\u00e1s detallada para entender las causas subyacentes.",
+        "alerts": [
+          "Heterogeneidad significativa en la salud de la vegetaci\u00f3n, posible indicaci\u00f3n de problemas localizados.",
+          "Presencia de valores muy bajos de NDVI, posiblemente indicando suelo desnudo o vegetaci\u00f3n muerta."
+        ],
+        "next_actions": [
+          "Realizar muestreo de suelo y an\u00e1lisis foliar en \u00e1reas con bajo NDVI para determinar necesidades espec\u00edficas de nutrientes o presencia de enfermedades.",
+          "Implementar monitoreo regular de la humedad del suelo en zonas identificadas con estr\u00e9s h\u00eddrico potencial."
+        ]
+      }
+    },
+    {
+      "id": "c58a93311499",
+      "created_at": "2025-11-10T03:53:10.842485",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20250929T152711_N0511_R025_T18PWT_20250929T195413.SAFE",
+      "acquisition_date": "2025-09-29",
+      "month": "2025-09",
+      "bbox": [
+        -74.02785301208498,
+        11.331138164964218,
+        -74.0178966522217,
+        11.341573526642891
+      ],
+      "ndvi_tif": "assets\\2025-09\\ndvi\\ndvi_c58a93311499.tif",
+      "ndvi_png": "assets\\2025-09\\thumbs\\ndvi_c58a93311499.png",
+      "statistics": {
+        "mean": 0.6432265639305115,
+        "std": 0.11888239532709122,
+        "min": -1.0,
+        "max": 0.7412731051445007,
+        "histogram": {
+          "muy_bajo": 53,
+          "bajo": 114,
+          "moderado": 771,
+          "bueno": 11822,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La vegetaci\u00f3n en la zona muestra en general un estado de salud bueno, con un NDVI promedio alto que indica una vegetaci\u00f3n saludable. Sin embargo, la presencia de valores muy bajos de NDVI y una desviaci\u00f3n est\u00e1ndar relativamente alta sugieren \u00e1reas de heterogeneidad dentro de la parcela, posiblemente debido a la presencia de cuerpos de agua, suelo desnudo o vegetaci\u00f3n estresada.",
+        "health_status": "bueno",
+        "recommendations": [
+          "Realizar inspecciones de campo en las \u00e1reas identificadas con NDVI bajo para determinar la causa de la variabilidad (estr\u00e9s h\u00eddrico, plagas, deficiencias nutricionales).",
+          "Considerar la implementaci\u00f3n de un sistema de riego m\u00e1s eficiente o ajustes en el actual para las \u00e1reas con estr\u00e9s h\u00eddrico, especialmente durante la estaci\u00f3n seca.",
+          "Realizar an\u00e1lisis de suelo en las \u00e1reas con NDVI bajo para verificar deficiencias nutricionales y ajustar el plan de fertilizaci\u00f3n seg\u00fan sea necesario."
+        ],
+        "confidence": "media",
+        "rationale": "El an\u00e1lisis se basa en un NDVI promedio alto (0.643) que indica buena salud vegetal en general, pero la desviaci\u00f3n est\u00e1ndar de 0.119 y la presencia de valores muy bajos de NDVI (-1.0) sugieren heterogeneidad significativa. La falta de informaci\u00f3n sobre la cobertura nubosa impide determinar la confiabilidad total de los datos, lo que afecta la confianza del an\u00e1lisis.",
+        "alerts": [
+          "Heterogeneidad significativa en la parcela que puede indicar problemas localizados.",
+          "Presencia de valores muy bajos de NDVI que podr\u00edan corresponder a cuerpos de agua, suelo desnudo o vegetaci\u00f3n muerta."
+        ],
+        "next_actions": [
+          "Inspecci\u00f3n visual y muestreo en \u00e1reas con valores bajos de NDVI para identificar causas espec\u00edficas.",
+          "Revisi\u00f3n y ajuste del manejo del agua y nutrici\u00f3n en \u00e1reas problem\u00e1ticas identificadas."
+        ]
+      }
+    },
+    {
+      "id": "506bdc4e0b5c",
+      "created_at": "2025-11-10T03:53:53.242636",
+      "tile_id": "T18PWS",
+      "product_name": "S2C_MSIL2A_20250929T152711_N0511_R025_T18PWS_20250929T195413.SAFE",
+      "acquisition_date": "2025-09-29",
+      "month": "2025-09",
+      "bbox": [
+        -74.20274684466008,
+        10.810227408681639,
+        -74.18478062116026,
+        10.828193632181458
+      ],
+      "ndvi_tif": "assets\\2025-09\\ndvi\\ndvi_506bdc4e0b5c.tif",
+      "ndvi_png": "assets\\2025-09\\thumbs\\ndvi_506bdc4e0b5c.png",
+      "statistics": {
+        "mean": 0.4741353988647461,
+        "std": 0.15221524238586426,
+        "min": -1.0,
+        "max": 0.7229540944099426,
+        "histogram": {
+          "muy_bajo": 1343,
+          "bajo": 4358,
+          "moderado": 29843,
+          "bueno": 4056,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "El an\u00e1lisis de la vegetaci\u00f3n en la zona indica una salud vegetal moderada con una notable heterogeneidad en el desarrollo de los cultivos. La presencia de valores muy bajos de NDVI sugiere \u00e1reas de no vegetaci\u00f3n o vegetaci\u00f3n muerta, mientras que la mayor\u00eda de la vegetaci\u00f3n se encuentra en un estado de desarrollo moderado.",
         "health_status": "moderado",
         "recommendations": [
           "Realizar inspecciones visuales en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s, como plagas o deficiencias nutricionales.",
-          "Verificar el sistema de riego y la humedad del suelo en \u00e1reas con valores de NDVI bajos para descartar o confirmar estr\u00e9s h\u00eddrico.",
-          "Considerar la realizaci\u00f3n de muestreos de suelo en parcelas heterog\u00e9neas para ajustar pr\u00e1cticas de manejo y fertilizaci\u00f3n."
+          "Considerar la implementaci\u00f3n de riego suplementario o ajustes en el manejo del agua, especialmente en las \u00e1reas con valores de NDVI m\u00e1s bajos, para mejorar la homogeneidad de la vegetaci\u00f3n.",
+          "Realizar muestreo de suelo en las \u00e1reas heterog\u00e9neas para identificar y corregir posibles desequilibrios nutricionales."
         ],
-        "confidence": "baja",
-        "rationale": "La confianza en el an\u00e1lisis es baja debido a la alta cobertura nubosa (49.768713%), que puede interferir significativamente con la precisi\u00f3n de los datos de NDVI. Adem\u00e1s, la desviaci\u00f3n est\u00e1ndar alta (0.164) sugiere una gran variabilidad en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, lo que requiere verificaci\u00f3n en campo para un diagn\u00f3stico preciso.",
+        "confidence": "media",
+        "rationale": "La desviaci\u00f3n est\u00e1ndar relativamente alta (0.152) indica una heterogeneidad significativa en el estado de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, lo que sugiere que algunos cultivos pueden estar experimentando condiciones sub\u00f3ptimas. La falta de datos sobre la cobertura nubosa impide una evaluaci\u00f3n completa de la confiabilidad de los datos, pero la reciente fecha de adquisici\u00f3n sugiere relevancia. La distribuci\u00f3n del NDVI muestra una concentraci\u00f3n de valores en el rango moderado, pero con una cantidad significativa de valores bajos, lo que refleja \u00e1reas de preocupaci\u00f3n.",
         "alerts": [
-          "Alta heterogeneidad en la salud de la vegetaci\u00f3n que puede indicar problemas localizados o diferentes etapas de crecimiento.",
-          "Cobertura nubosa alta que reduce la confiabilidad de los datos de NDVI."
+          "Heterogeneidad significativa en el desarrollo de los cultivos, lo que puede indicar problemas localizados.",
+          "Presencia de \u00e1reas con NDVI muy bajo, lo que podr\u00eda corresponder a suelo desnudo o vegetaci\u00f3n muerta."
         ],
         "next_actions": [
-          "Programar inspecciones de campo para las pr\u00f3ximas semanas, priorizando \u00e1reas con NDVI bajo.",
-          "Repetir el an\u00e1lisis de teledetecci\u00f3n una vez que se disponga de im\u00e1genes satelitales con menor cobertura nubosa."
+          "Priorizar la inspecci\u00f3n de \u00e1reas con valores de NDVI bajos para determinar causas espec\u00edficas y tomar medidas correctivas.",
+          "Evaluar la eficacia del sistema de riego actual y considerar ajustes o mejoras para aumentar la uniformidad de la humedad del suelo."
         ]
       }
     },
     {
-      "id": "e4f118f7c3ff",
-      "created_at": "2025-11-09T22:22:55.541214",
-      "product_id": "096de1f1-41d9-44dd-8384-dc4e97d287ab",
-      "product_name": "S2B_MSIL2A_20241029T152649_N0511_R025_T18PWS_20241029T192504.SAFE",
-      "acquisition_date": "2024-10-29T15:26:49.024000Z",
-      "cloud_cover": 49.768713,
+      "id": "6b600ae71697",
+      "created_at": "2025-11-10T03:54:22.461865",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20250929T152711_N0511_R025_T18PWT_20250929T195413.SAFE",
+      "acquisition_date": "2025-09-29",
+      "month": "2025-09",
       "bbox": [
-        -74.26495348939993,
-        10.806612510600072,
-        -74.25058051060007,
-        10.820985489399927
+        -74.33699001008932,
+        11.050969574637378,
+        -74.3190237865895,
+        11.068935798137197
       ],
-      "ndvi_tif": "assets/ndvi/ndvi_e4f118f7c3ff.tif",
-      "ndvi_png": "assets/thumbs/ndvi_e4f118f7c3ff.png",
+      "ndvi_tif": "assets\\2025-09\\ndvi\\ndvi_6b600ae71697.tif",
+      "ndvi_png": "assets\\2025-09\\thumbs\\ndvi_6b600ae71697.png",
       "statistics": {
-        "mean": 0.23578742146492004,
-        "std": 0.1709141880273819,
+        "mean": -0.027761360630393028,
+        "std": 0.05845991522073746,
         "min": -1.0,
-        "max": 0.5911017060279846,
+        "max": -0.007518797181546688,
         "histogram": {
-          "muy_bajo": 9660,
-          "bajo": 11684,
-          "moderado": 4096,
+          "muy_bajo": 39600,
+          "bajo": 0,
+          "moderado": 0,
           "bueno": 0,
           "excelente": 0
         }
       },
       "agent_analysis": {
-        "summary": "La salud general del cultivo en la regi\u00f3n analizada es preocupante, con un NDVI promedio indicativo de vegetaci\u00f3n escasa o estresada. La alta desviaci\u00f3n est\u00e1ndar sugiere una heterogeneidad significativa en las condiciones de los cultivos, lo que podr\u00eda indicar la presencia de \u00e1reas con diferentes niveles de estr\u00e9s o etapas de crecimiento.",
-        "health_status": "preocupante",
+        "summary": "La zona analizada muestra valores de NDVI predominantemente negativos, indicando ausencia de vegetaci\u00f3n activa. La totalidad de los datos caen en la categor\u00eda de muy bajo, lo que sugiere que la regi\u00f3n podr\u00eda estar cubierta por agua, nubes o sombras en su totalidad, sin presencia de vegetaci\u00f3n o suelo desnudo visible.",
+        "health_status": "cr\u00edtico",
         "recommendations": [
-          "Realizar inspecciones visuales en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s como plagas, enfermedades o deficiencias nutricionales.",
-          "Verificar la humedad del suelo en diferentes profundidades, especialmente en las zonas con valores de NDVI muy bajos, para evaluar la necesidad de ajustes en el riego.",
-          "Considerar la toma de muestras de suelo en \u00e1reas heterog\u00e9neas para analizar nutrientes y textura, lo cual puede ayudar a ajustar las pr\u00e1cticas de fertilizaci\u00f3n y manejo del agua."
+          "Verificar la presencia de cuerpos de agua o la cobertura nubosa a pesar de la falta de datos de cobertura nubosa.",
+          "Realizar una inspecci\u00f3n en campo para confirmar las condiciones actuales de la zona.",
+          "Considerar la adquisici\u00f3n de im\u00e1genes satelitales adicionales en fechas cercanas para confirmar estos hallazgos."
         ],
         "confidence": "baja",
-        "rationale": "La confianza en el an\u00e1lisis es baja debido a la alta cobertura nubosa (49.77%), lo que reduce significativamente la fiabilidad de los datos de NDVI. Adem\u00e1s, la alta desviaci\u00f3n est\u00e1ndar (0.171) indica una gran variabilidad en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, complicando la interpretaci\u00f3n precisa sin inspecci\u00f3n visual.",
+        "rationale": "La ausencia de datos sobre la cobertura nubosa y los valores extremadamente bajos de NDVI sugieren que la interpretaci\u00f3n de la vegetaci\u00f3n activa puede estar significativamente afectada por nubes, sombras o la presencia de agua. Sin embargo, la falta de claridad sobre la cobertura nubosa reduce la confianza en estos resultados.",
         "alerts": [
-          "Alta heterogeneidad en la salud de la vegetaci\u00f3n, lo que puede indicar problemas localizados o diferencias en las etapas de crecimiento.",
-          "Cobertura nubosa elevada, lo que afecta la precisi\u00f3n de los datos de NDVI y puede ocultar problemas subyacentes en partes del \u00e1rea analizada."
+          "Posible cobertura completa por agua o nubes.",
+          "Ausencia de vegetaci\u00f3n detectable."
         ],
         "next_actions": [
-          "Inspecci\u00f3n de campo para evaluar visualmente la condici\u00f3n de los cultivos y confirmar las observaciones del NDVI.",
-          "Programar una nueva toma de im\u00e1genes satelitales para cuando se prevea una menor cobertura nubosa, con el fin de obtener datos m\u00e1s precisos y confiables."
+          "Solicitar im\u00e1genes satelitales con menor cobertura nubosa o en fechas alternas.",
+          "Realizar evaluaci\u00f3n en terreno para corroborar la presencia de agua o la condici\u00f3n real de la vegetaci\u00f3n."
         ]
       }
     },
     {
-      "id": "a2cbf45c4d25",
-      "created_at": "2025-11-09T22:36:24.313331",
-      "product_id": "096de1f1-41d9-44dd-8384-dc4e97d287ab",
-      "product_name": "S2B_MSIL2A_20241029T152649_N0511_R025_T18PWS_20241029T192504.SAFE",
-      "acquisition_date": "2024-10-29T15:26:49.024000Z",
-      "cloud_cover": 49.768713,
+      "id": "8d71c82e5a97",
+      "created_at": "2025-11-10T14:22:51.359008",
+      "tile_id": "T18PWT",
+      "product_name": "S2C_MSIL2A_20251019T152701_N0511_R025_T18PWT_20251019T215118.SAFE",
+      "acquisition_date": "2025-10-19",
+      "month": "2025-10",
       "bbox": [
-        -74.27207048939992,
-        10.795929510600072,
-        -74.25769751060007,
-        10.810302489399927
+        -74.21853969133977,
+        11.23330444118784,
+        -74.20057346783994,
+        11.25127066468766
       ],
-      "ndvi_tif": "assets/ndvi/ndvi_a2cbf45c4d25.tif",
-      "ndvi_png": "assets/thumbs/ndvi_a2cbf45c4d25.png",
+      "ndvi_tif": "assets\\2025-10\\ndvi\\ndvi_8d71c82e5a97.tif",
+      "ndvi_png": "assets\\2025-10\\thumbs\\ndvi_8d71c82e5a97.png",
       "statistics": {
-        "mean": 0.2728644907474518,
-        "std": 0.17556391656398773,
+        "mean": 0.11244536191225052,
+        "std": 0.18317562341690063,
         "min": -1.0,
-        "max": 0.6338486671447754,
+        "max": 0.6131635904312134,
         "histogram": {
-          "muy_bajo": 7701,
-          "bajo": 11122,
-          "moderado": 6429,
-          "bueno": 28,
+          "muy_bajo": 29821,
+          "bajo": 7785,
+          "moderado": 2186,
+          "bueno": 6,
           "excelente": 0
         }
       },
       "agent_analysis": {
-        "summary": "La salud general del cultivo en la regi\u00f3n analizada es preocupante, con un NDVI promedio que indica vegetaci\u00f3n escasa o estresada. La alta desviaci\u00f3n est\u00e1ndar sugiere una heterogeneidad significativa en el estado de la vegetaci\u00f3n, lo que podr\u00eda indicar la presencia de \u00e1reas con diferentes niveles de estr\u00e9s o etapas de crecimiento.",
+        "summary": "La zona analizada muestra una salud vegetativa generalmente baja, con una gran proporci\u00f3n de vegetaci\u00f3n en condiciones muy bajas a bajas. La alta desviaci\u00f3n est\u00e1ndar indica una heterogeneidad significativa en la salud de la vegetaci\u00f3n, sugiriendo \u00e1reas de cultivo en diferentes etapas de crecimiento o con problemas localizados.",
         "health_status": "preocupante",
         "recommendations": [
-          "Realizar una inspecci\u00f3n visual detallada en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s, como plagas o enfermedades.",
-          "Verificar la humedad del suelo en las zonas con NDVI bajo para evaluar si el estr\u00e9s h\u00eddrico es un factor contribuyente.",
-          "Considerar la implementaci\u00f3n de un programa de manejo de nutrientes para \u00e1reas con vegetaci\u00f3n escasa, basado en an\u00e1lisis de suelo."
+          "Realizar inspecciones visuales en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s, como plagas o deficiencias nutricionales.",
+          "Considerar la implementaci\u00f3n de un sistema de riego o ajustes al existente para mitigar el estr\u00e9s h\u00eddrico, especialmente en las \u00e1reas con valores de NDVI muy bajos.",
+          "Realizar muestreo de suelo en las \u00e1reas heterog\u00e9neas para evaluar la necesidad de fertilizaci\u00f3n o correcci\u00f3n de pH."
         ],
-        "confidence": "baja",
-        "rationale": "El an\u00e1lisis se ve afectado por una cobertura nubosa significativa (49.768713%), lo que reduce la confianza en los datos del NDVI. Adem\u00e1s, la alta desviaci\u00f3n est\u00e1ndar (0.176) indica una gran variabilidad en la salud de la vegetaci\u00f3n dentro del \u00e1rea de inter\u00e9s, lo que complica la interpretaci\u00f3n general.",
+        "confidence": "media",
+        "rationale": "La falta de informaci\u00f3n sobre la cobertura nubosa impide determinar con precisi\u00f3n la confiabilidad de los datos. Sin embargo, la alta desviaci\u00f3n est\u00e1ndar y la distribuci\u00f3n del NDVI sugieren problemas significativos en la salud de la vegetaci\u00f3n que requieren atenci\u00f3n.",
         "alerts": [
-          "Alta variabilidad en la salud de la vegetaci\u00f3n, posiblemente debido a heterogeneidad en las pr\u00e1cticas de manejo o en las condiciones del suelo.",
-          "Cobertura nubosa elevada que afecta la confiabilidad de los datos de NDVI."
+          "Alta heterogeneidad en la salud de la vegetaci\u00f3n, posible indicador de problemas localizados o cultivos en diferentes etapas de crecimiento.",
+          "Gran proporci\u00f3n de la vegetaci\u00f3n con valores de NDVI muy bajos a bajos, indicativo de estr\u00e9s severo."
         ],
         "next_actions": [
-          "Solicitar im\u00e1genes satelitales adicionales con menor cobertura nubosa para mejorar la precisi\u00f3n del an\u00e1lisis.",
-          "Programar muestreo de suelo y an\u00e1lisis foliar en \u00e1reas representativas para ajustar las pr\u00e1cticas de manejo agron\u00f3mico."
+          "Inspecci\u00f3n visual detallada de las \u00e1reas con valores de NDVI bajos.",
+          "Evaluaci\u00f3n y ajuste del sistema de riego seg\u00fan sea necesario."
+        ]
+      }
+    },
+    {
+      "id": "74d2a5697fbc",
+      "created_at": "2025-11-10T17:30:08.543446",
+      "tile_id": "T18PWS",
+      "product_name": "S2C_MSIL2A_20251019T152701_N0511_R025_T18PWS_20251019T215118.SAFE",
+      "acquisition_date": "2025-10-19",
+      "month": "2025-10",
+      "bbox": [
+        -74.17493770159368,
+        10.509615183772828,
+        -74.15697147809385,
+        10.527581407272647
+      ],
+      "ndvi_tif": "assets\\2025-10\\ndvi\\ndvi_74d2a5697fbc.tif",
+      "ndvi_png": "assets\\2025-10\\thumbs\\ndvi_74d2a5697fbc.png",
+      "statistics": {
+        "mean": 0.5627660155296326,
+        "std": 0.1657082885503769,
+        "min": -1.0,
+        "max": 0.7293124198913574,
+        "histogram": {
+          "muy_bajo": 1871,
+          "bajo": 1530,
+          "moderado": 12716,
+          "bueno": 23483,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La salud de la vegetaci\u00f3n en la zona analizada muestra un estado generalmente bueno, con una predominancia de vegetaci\u00f3n en estado moderado a bueno. Sin embargo, la alta desviaci\u00f3n est\u00e1ndar indica una heterogeneidad significativa en las condiciones de la vegetaci\u00f3n, lo que sugiere que mientras algunas \u00e1reas est\u00e1n prosperando, otras pueden estar enfrentando desaf\u00edos.",
+        "health_status": "bueno",
+        "recommendations": [
+          "Realizar inspecciones visuales y muestreos de suelo en las \u00e1reas con NDVI bajo para identificar posibles causas de estr\u00e9s, como deficiencias nutricionales o plagas.",
+          "Verificar el sistema de riego en \u00e1reas con valores de NDVI moderados a bajos para asegurar una distribuci\u00f3n adecuada del agua, especialmente considerando que la fecha de adquisici\u00f3n cae dentro de la estaci\u00f3n lluviosa.",
+          "Implementar manejo integrado de plagas en \u00e1reas donde se sospeche la presencia de estas, basado en la heterogeneidad observada y la posible presencia de condiciones sub\u00f3ptimas para el cultivo."
+        ],
+        "confidence": "alta",
+        "rationale": "El NDVI promedio de 0.563 indica una buena salud de la vegetaci\u00f3n en general, pero la desviaci\u00f3n est\u00e1ndar de 0.166 y la amplia distribuci\u00f3n de valores de NDVI (desde -1.0 hasta 0.729) reflejan una variabilidad considerable en la salud de la vegetaci\u00f3n a trav\u00e9s de la zona. La falta de cobertura nubosa reportada asegura una alta confianza en estos datos, aunque la ausencia de un valor espec\u00edfico para la cobertura nubosa podr\u00eda requerir una verificaci\u00f3n adicional de la calidad de los datos.",
+        "alerts": [
+          "Heterogeneidad significativa en la salud de la vegetaci\u00f3n, indicando posibles \u00e1reas de estr\u00e9s.",
+          "Presencia de valores muy bajos de NDVI que podr\u00edan indicar agua, nubes, o sombras; aunque la ausencia de cobertura nubosa reportada sugiere que estos valores pueden representar cuerpos de agua o suelo desnudo."
+        ],
+        "next_actions": [
+          "Priorizar la evaluaci\u00f3n de \u00e1reas con NDVI bajo y muy bajo para determinar acciones correctivas espec\u00edficas.",
+          "Monitorear el desarrollo de la vegetaci\u00f3n en \u00e1reas identificadas como moderadas a buenas, para asegurar su transici\u00f3n hacia valores m\u00e1s altos de NDVI."
+        ]
+      }
+    },
+    {
+      "id": "126bca0109b5",
+      "created_at": "2025-11-10T17:31:54.299358",
+      "tile_id": "T18PWS",
+      "product_name": "S2C_MSIL2A_20251019T152701_N0511_R025_T18PWS_20251019T215118.SAFE",
+      "acquisition_date": "2025-10-19",
+      "month": "2025-10",
+      "bbox": [
+        -74.20995662249211,
+        10.503235353462088,
+        -74.19199039899229,
+        10.521201576961907
+      ],
+      "ndvi_tif": "assets\\2025-10\\ndvi\\ndvi_126bca0109b5.tif",
+      "ndvi_png": "assets\\2025-10\\thumbs\\ndvi_126bca0109b5.png",
+      "statistics": {
+        "mean": 0.33249005675315857,
+        "std": 0.19195866584777832,
+        "min": -1.0,
+        "max": 0.7031408548355103,
+        "histogram": {
+          "muy_bajo": 11515,
+          "bajo": 12829,
+          "moderado": 12398,
+          "bueno": 2858,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La vegetaci\u00f3n en la zona muestra signos de estr\u00e9s moderado, con una distribuci\u00f3n heterog\u00e9nea de salud vegetal. El NDVI promedio indica vegetaci\u00f3n escasa o estresada, y la alta desviaci\u00f3n est\u00e1ndar sugiere una notable variabilidad en la salud de la vegetaci\u00f3n a trav\u00e9s del \u00e1rea.",
+        "health_status": "preocupante",
+        "recommendations": [
+          "Realizar inspecciones de campo para identificar causas espec\u00edficas de estr\u00e9s, como plagas, enfermedades o deficiencias nutricionales.",
+          "Verificar el sistema de riego para asegurar una distribuci\u00f3n adecuada del agua, especialmente en \u00e1reas con NDVI bajo.",
+          "Considerar la aplicaci\u00f3n de fertilizantes o correctivos basados en an\u00e1lisis de suelo para mejorar la nutrici\u00f3n de las plantas."
+        ],
+        "confidence": "media",
+        "rationale": "La ausencia de datos sobre la cobertura nubosa impide determinar la confiabilidad total de la imagen, pero la alta desviaci\u00f3n est\u00e1ndar (0.192) indica una heterogeneidad significativa en la salud de la vegetaci\u00f3n. El rango de NDVI desde valores negativos hasta 0.703 sugiere la presencia de \u00e1reas con agua o suelo desnudo y vegetaci\u00f3n en diferentes estados de salud.",
+        "alerts": [
+          "Alta variabilidad en la salud de la vegetaci\u00f3n indica posibles problemas localizados de estr\u00e9s h\u00eddrico o plagas.",
+          "Presencia de valores muy bajos de NDVI sugiere \u00e1reas con suelo expuesto o agua, requiriendo atenci\u00f3n especial."
+        ],
+        "next_actions": [
+          "Mapeo detallado de zonas con NDVI bajo para focalizar intervenciones.",
+          "An\u00e1lisis de suelo en \u00e1reas heterog\u00e9neas para ajustar pr\u00e1cticas de manejo."
+        ]
+      }
+    },
+    {
+      "id": "ee596d364fe8",
+      "created_at": "2025-11-27T02:38:58.421690",
+      "tile_id": "T18PWS",
+      "product_name": "S2C_MSIL2A_20251019T152701_N0511_R025_T18PWS_20251019T215118.SAFE",
+      "acquisition_date": "2025-10-19",
+      "month": "2025-10",
+      "bbox": [
+        -74.19347713030461,
+        10.547958867968443,
+        -74.17551090680479,
+        10.565925091468262
+      ],
+      "ndvi_tif": "assets\\2025-10\\ndvi\\ndvi_ee596d364fe8.tif",
+      "ndvi_png": "assets\\2025-10\\thumbs\\ndvi_ee596d364fe8.png",
+      "statistics": {
+        "mean": 0.5857115387916565,
+        "std": 0.13682107627391815,
+        "min": -1.0,
+        "max": 0.7227723002433777,
+        "histogram": {
+          "muy_bajo": 455,
+          "bajo": 1381,
+          "moderado": 12315,
+          "bueno": 25449,
+          "excelente": 0
+        }
+      },
+      "agent_analysis": {
+        "summary": "La zona analizada muestra un estado general de vegetaci\u00f3n saludable con un NDVI promedio de 0.586, indicando cultivos en buen estado de desarrollo. Sin embargo, la presencia de valores bajos y una desviaci\u00f3n est\u00e1ndar de 0.137 sugieren heterogeneidad en el \u00e1rea, posiblemente debido a diferencias en etapas de crecimiento o problemas localizados.",
+        "health_status": "bueno",
+        "recommendations": [
+          "Realizar inspecciones visuales en \u00e1reas con NDVI bajo para identificar posibles problemas como estr\u00e9s h\u00eddrico o plagas.",
+          "Considerar la homogeneizaci\u00f3n de pr\u00e1cticas culturales para reducir la variabilidad observada en el NDVI.",
+          "Implementar muestreo de suelo en zonas de bajo NDVI para verificar deficiencias nutricionales."
+        ],
+        "confidence": "media",
+        "rationale": "La confianza en el an\u00e1lisis es media debido a la falta de informaci\u00f3n sobre la cobertura nubosa, lo cual es crucial para validar la precisi\u00f3n de los datos de NDVI. La fecha de adquisici\u00f3n reciente y la variabilidad significativa indicada por la desviaci\u00f3n est\u00e1ndar del NDVI apoyan esta clasificaci\u00f3n de confianza.",
+        "alerts": [
+          "Heterogeneidad en la vegetaci\u00f3n que puede indicar \u00e1reas con problemas.",
+          "Presencia de valores de NDVI muy bajos que podr\u00edan corresponder a cuerpos de agua, suelo desnudo o vegetaci\u00f3n muerta."
+        ],
+        "next_actions": [
+          "Verificar y actualizar el sistema de riego en zonas con valores bajos de NDVI para mitigar el estr\u00e9s h\u00eddrico.",
+          "Programar una nueva captura de im\u00e1genes satelitales despu\u00e9s de confirmar las condiciones de cielo despejado para mejorar la precisi\u00f3n del an\u00e1lisis."
         ]
       }
     }

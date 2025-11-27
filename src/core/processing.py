@@ -71,49 +71,99 @@ def save_ndvi_geotiff(ndvi_array, profile, out_path):
 
 def create_ndvi_visualization(ndvi, out_path, dpi=150):
     """
-    Crea visualización del NDVI con colormap y leyenda
+    Crea visualización del NDVI con colormap mejorado y contrast stretching
     """
     logger.info("🎨 Creando visualización...")
     
-    # Colormap personalizado para NDVI
-    colors = [
-        '#0000FF',  # Azul (agua)
-        '#8B4513',  # Marrón (suelo)
-        '#FFFF00',  # Amarillo (vegetación baja)
-        '#90EE90',  # Verde claro (vegetación moderada)
-        '#228B22',  # Verde oscuro (vegetación densa)
-    ]
-    n_bins = 100
-    cmap = mcolors.LinearSegmentedColormap.from_list('ndvi', colors, N=n_bins)
-    
-    # Crear figura
-    fig, ax = plt.subplots(figsize=(10, 8))
-    
-    # Mostrar NDVI
-    im = ax.imshow(ndvi, cmap=cmap, vmin=-0.2, vmax=1.0)
-    
-    # Colorbar
-    cbar = plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-    cbar.set_label('NDVI', rotation=270, labelpad=20, fontsize=12)
-    
-    # Etiquetas de referencia
-    cbar.ax.text(1.5, -0.1, 'Agua/Nubes', ha='left', va='center', fontsize=9)
-    cbar.ax.text(1.5, 0.1, 'Suelo', ha='left', va='center', fontsize=9)
-    cbar.ax.text(1.5, 0.3, 'Veg. Baja', ha='left', va='center', fontsize=9)
-    cbar.ax.text(1.5, 0.5, 'Veg. Moderada', ha='left', va='center', fontsize=9)
-    cbar.ax.text(1.5, 0.8, 'Veg. Densa', ha='left', va='center', fontsize=9)
-    
-    # Título
+    # Calcular percentiles para contrast stretching
     valid_pixels = ndvi[ndvi > -1]
+    if len(valid_pixels) == 0:
+        logger.error("No hay píxeles válidos para visualizar")
+        return
+    
+    # Usar percentiles para mejor contraste (ignorar extremos)
+    vmin = np.percentile(valid_pixels, 2)   # Percentil 2%
+    vmax = np.percentile(valid_pixels, 98)  # Percentil 98%
+    
+    # Asegurar rango mínimo
+    if vmax - vmin < 0.1:
+        vmin = max(-0.2, vmin - 0.1)
+        vmax = min(1.0, vmax + 0.1)
+    
+    logger.info(f"   Rango de visualización: [{vmin:.3f}, {vmax:.3f}]")
+    
+    # Colormap mejorado (más vibrante, estilo Copernicus)
+    colors = [
+        '#0C2C84',  # Azul oscuro (agua)
+        '#41B6C4',  # Azul claro
+        '#8B4513',  # Marrón (suelo)
+        '#FED976',  # Amarillo pálido
+        '#FEB24C',  # Amarillo/naranja
+        '#FD8D3C',  # Naranja
+        '#A1D99B',  # Verde muy claro
+        '#74C476',  # Verde claro
+        '#41AB5D',  # Verde medio
+        '#238B45',  # Verde oscuro
+        '#006D2C',  # Verde muy oscuro
+        '#00441B'   # Verde casi negro
+    ]
+    n_bins = 256
+    cmap = mcolors.LinearSegmentedColormap.from_list('ndvi_enhanced', colors, N=n_bins)
+    
+    # Crear figura con mejor calidad
+    fig, ax = plt.subplots(figsize=(12, 10))
+    
+    # Aplicar gamma correction para realzar verdes (similar a Copernicus)
+    # Valores > 0.5 se realzan más
+    ndvi_display = ndvi.copy()
+    mask_green = (ndvi_display > 0.4) & (ndvi_display < 1.0)
+    ndvi_display[mask_green] = np.power(ndvi_display[mask_green], 0.8)  # Gamma < 1 = más brillante
+    
+    # Mostrar NDVI con escala dinámica
+    im = ax.imshow(ndvi_display, cmap=cmap, vmin=vmin, vmax=vmax, interpolation='bilinear')
+    
+    # Colorbar mejorado
+    cbar = plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04, extend='both')
+    cbar.set_label('NDVI', rotation=270, labelpad=25, fontsize=14, fontweight='bold')
+    
+    # Etiquetas de referencia más descriptivas
+    cbar.ax.text(2.0, vmin + (vmax-vmin)*0.05, 'Agua/Nubes', 
+                 ha='left', va='center', fontsize=10, fontweight='bold')
+    cbar.ax.text(2.0, vmin + (vmax-vmin)*0.20, 'Suelo desnudo', 
+                 ha='left', va='center', fontsize=10, fontweight='bold')
+    cbar.ax.text(2.0, vmin + (vmax-vmin)*0.40, 'Veg. Escasa', 
+                 ha='left', va='center', fontsize=10, fontweight='bold')
+    cbar.ax.text(2.0, vmin + (vmax-vmin)*0.60, 'Veg. Moderada', 
+                 ha='left', va='center', fontsize=10, fontweight='bold')
+    cbar.ax.text(2.0, vmin + (vmax-vmin)*0.85, 'Veg. Saludable', 
+                 ha='left', va='center', fontsize=10, fontweight='bold', color='darkgreen')
+    
+    # Título mejorado
     mean_val = np.mean(valid_pixels)
-    ax.set_title(f'NDVI - Índice de Vegetación (Media: {mean_val:.3f})', 
-                 fontsize=14, fontweight='bold', pad=20)
+    std_val = np.std(valid_pixels)
+    ax.set_title(
+        f'NDVI - Índice de Vegetación\n'
+        f'Media: {mean_val:.3f} | Desv. Est: {std_val:.3f} | Rango: [{vmin:.2f}, {vmax:.2f}]',
+        fontsize=16, fontweight='bold', pad=20
+    )
+    
+    # Agregar leyenda de interpretación
+    from matplotlib.patches import Rectangle
+    legend_elements = [
+        Rectangle((0,0),1,1, fc='#8B4513', label=f'Suelo (<0.2): {int(np.sum(valid_pixels < 0.2))} px'),
+        Rectangle((0,0),1,1, fc='#FEB24C', label=f'Veg. Baja (0.2-0.4): {int(np.sum((valid_pixels >= 0.2) & (valid_pixels < 0.4)))} px'),
+        Rectangle((0,0),1,1, fc='#74C476', label=f'Veg. Moderada (0.4-0.6): {int(np.sum((valid_pixels >= 0.4) & (valid_pixels < 0.6)))} px'),
+        Rectangle((0,0),1,1, fc='#238B45', label=f'Veg. Saludable (>0.6): {int(np.sum(valid_pixels >= 0.6))} px'),
+    ]
+    ax.legend(handles=legend_elements, loc='lower right', fontsize=10, 
+              framealpha=0.9, edgecolor='black')
     
     # Ocultar ejes
     ax.axis('off')
     
-    # Guardar
-    plt.savefig(out_path, bbox_inches='tight', dpi=dpi, facecolor='white')
+    # Guardar con alta calidad
+    plt.savefig(out_path, bbox_inches='tight', dpi=dpi, facecolor='white', 
+                edgecolor='none', pad_inches=0.1)
     plt.close()
     
     logger.info(f"✓ Visualización guardada: {out_path}")
